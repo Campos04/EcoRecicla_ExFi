@@ -1,0 +1,40 @@
+digraph ER {
+  graph [rankdir=LR, bgcolor="white", pad=0.4, nodesep=0.6, ranksep=0.9];
+  node [shape=plain, fontname="Arial"];
+  edge [fontname="Arial", color="#4d6658", arrowsize=0.8];
+
+  Usuarios [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#1f7a55">
+      <TR><TD BGCOLOR="#1f7a55"><FONT COLOR="white"><B>USUARIOS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> IdUsuario</TD></TR><TR><TD ALIGN="LEFT">Nombre</TD></TR><TR><TD ALIGN="LEFT">Correo</TD></TR><TR><TD ALIGN="LEFT">Comunidad</TD></TR><TR><TD ALIGN="LEFT">Activo</TD></TR><TR><TD ALIGN="LEFT">FechaRegistro</TD></TR>
+    </TABLE>>];
+
+  Materiales [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#1f7a55">
+      <TR><TD BGCOLOR="#1f7a55"><FONT COLOR="white"><B>MATERIALES RECICLABLES</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> IdMaterial</TD></TR><TR><TD ALIGN="LEFT">Nombre</TD></TR><TR><TD ALIGN="LEFT">Categoria</TD></TR><TR><TD ALIGN="LEFT">PuntosPorKg</TD></TR><TR><TD ALIGN="LEFT">Activo</TD></TR>
+    </TABLE>>];
+
+  Registros [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#1f7a55">
+      <TR><TD BGCOLOR="#1f7a55"><FONT COLOR="white"><B>REGISTROS RECICLAJE</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> IdRegistro</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> IdUsuario</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> IdMaterial</TD></TR><TR><TD ALIGN="LEFT">CantidadKg</TD></TR><TR><TD ALIGN="LEFT">PuntosObtenidos</TD></TR><TR><TD ALIGN="LEFT">FechaRegistro</TD></TR>
+    </TABLE>>];
+
+  Recompensas [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#1f7a55">
+      <TR><TD BGCOLOR="#1f7a55"><FONT COLOR="white"><B>RECOMPENSAS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> IdRecompensa</TD></TR><TR><TD ALIGN="LEFT">Nombre</TD></TR><TR><TD ALIGN="LEFT">Descripcion</TD></TR><TR><TD ALIGN="LEFT">PuntosRequeridos</TD></TR><TR><TD ALIGN="LEFT">Stock</TD></TR><TR><TD ALIGN="LEFT">Activa</TD></TR>
+    </TABLE>>];
+
+  Canjes [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#1f7a55">
+      <TR><TD BGCOLOR="#1f7a55"><FONT COLOR="white"><B>CANJES</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> IdCanje</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> IdUsuario</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> IdRecompensa</TD></TR><TR><TD ALIGN="LEFT">PuntosUsados</TD></TR><TR><TD ALIGN="LEFT">FechaCanje</TD></TR>
+    </TABLE>>];
+
+  Usuarios -> Registros [label=" 1 : N "];
+  Materiales -> Registros [label=" 1 : N "];
+  Usuarios -> Canjes [label=" 1 : N "];
+  Recompensas -> Canjes [label=" 1 : N "];
+}

@@ -1,0 +1,82 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="EcoRecicla.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%: Page.Title %> - EcoRecicla</title>
+    <link href="Content/Site.css" rel="stylesheet" />
+    <script src="Scripts/site.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Ir al contenido</a>
+    <form id="mainForm" runat="server">
+        <asp:ScriptManager ID="smMain" runat="server" />
+
+        <div class="app-layout">
+            <aside class="sidebar" id="sidebar" aria-label="Navegacion principal">
+                <div class="sidebar-top">
+                    <a class="brand" href="Default.aspx" aria-label="Ir al inicio de EcoRecicla">
+                        <span class="brand-mark" aria-hidden="true"><img src="Content/Images/brand-leaf.svg" alt="" /></span>
+                        <span class="brand-copy"><strong>EcoRecicla</strong><small>Gestion ambiental</small></span>
+                    </a>
+                    <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Cerrar menu">x</button>
+                </div>
+
+                <div class="sidebar-label">Gestion</div>
+                <nav class="side-nav">
+                    <a href="Default.aspx" data-page="Default.aspx"><span class="nav-icon"><img src="Content/Images/nav-home.svg" alt="" /></span><span>Inicio</span></a>
+                    <a href="Usuarios.aspx" data-page="Usuarios.aspx"><span class="nav-icon"><img src="Content/Images/nav-users.svg" alt="" /></span><span>Usuarios</span></a>
+                    <a href="Materiales.aspx" data-page="Materiales.aspx"><span class="nav-icon"><img src="Content/Images/nav-materials.svg" alt="" /></span><span>Materiales</span></a>
+                    <a href="Reciclaje.aspx" data-page="Reciclaje.aspx"><span class="nav-icon"><img src="Content/Images/nav-recycle.svg" alt="" /></span><span>Reciclaje</span></a>
+                    <a href="Recompensas.aspx" data-page="Recompensas.aspx"><span class="nav-icon"><img src="Content/Images/nav-rewards.svg" alt="" /></span><span>Recompensas</span></a>
+                    <a href="Estadisticas.aspx" data-page="Estadisticas.aspx"><span class="nav-icon"><img src="Content/Images/nav-stats.svg" alt="" /></span><span>Estadisticas</span></a>
+                </nav>
+
+                <div class="sidebar-card">
+                    <span class="sidebar-card-icon"><img src="Content/Images/icon-recycle.svg" alt="" /></span>
+                    <div><strong>Impacto local</strong><p>Cada registro ayuda a medir el avance de la comunidad.</p></div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>Sistema disponible</span>
+                </div>
+            </aside>
+
+            <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+            <section class="workspace">
+                <header class="workspace-header">
+                    <div class="workspace-title-wrap">
+                        <button class="menu-toggle" id="sidebarToggle" type="button" aria-label="Abrir menu">
+                            <span></span><span></span><span></span>
+                        </button>
+                        <div>
+                            <span class="workspace-kicker">Panel ambiental</span>
+                            <strong class="workspace-title"><%: Page.Title %></strong>
+                        </div>
+                    </div>
+                    <div class="workspace-actions">
+                        <span class="live-chip"><span class="status-dot"></span>Comunidad activa</span>
+                        <a href="Reciclaje.aspx" class="quick-action">+ Nueva entrega</a>
+                    </div>
+                </header>
+
+                <main id="mainContent" class="main-area">
+                    <div class="content-shell">
+                        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                    </div>
+                </main>
+
+                <footer class="footer">
+                    <div class="content-shell footer-content">
+                        <span>EcoRecicla - Gestion comunitaria responsable</span>
+                        <span>Participacion - impacto - comunidad</span>
+                    </div>
+                </footer>
+            </section>
+        </div>
+    </form>
+</body>
+</html>

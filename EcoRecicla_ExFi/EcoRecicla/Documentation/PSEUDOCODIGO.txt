@@ -1,0 +1,89 @@
+PSEUDOCODIGO GENERAL - ECO RECICLA
+===================================
+
+
+VARIABLES PRINCIPALES
+---------------------
+IdUsuario: ENTERO
+IdMaterial: ENTERO
+IdRecompensa: ENTERO
+PesoKg: DECIMAL
+PuntosPorKg: DECIMAL
+PuntosObtenidos: ENTERO
+PuntosGanados: ENTERO
+PuntosUsados: ENTERO
+PuntosDisponibles: ENTERO
+Stock: ENTERO
+FechaRegistro: FECHA
+
+INICIO
+    Cargar pagina principal
+    Intentar conectar a EcoReciclaDB
+
+    SI conexion correcta ENTONCES
+        Mostrar total de kilogramos reciclados
+        Mostrar usuarios activos
+        Mostrar cantidad de registros
+        Mostrar puntos generados
+        Mostrar actividad reciente
+    SINO
+        Mostrar mensaje de error controlado
+    FIN SI
+
+    MIENTRAS el usuario navegue en el sistema HACER
+        SEGUN opcion seleccionada
+
+            CASO Usuarios:
+                Mostrar usuarios
+                SI presiona Guardar ENTONCES
+                    Validar nombre y correo
+                    SI IdUsuario = 0 ENTONCES
+                        Insertar usuario
+                    SINO
+                        Actualizar usuario
+                    FIN SI
+                FIN SI
+
+            CASO Materiales:
+                Mostrar materiales
+                Validar nombre, categoria y puntos por kg
+                Insertar o actualizar material
+
+            CASO Reciclaje:
+                Cargar usuarios activos y materiales activos
+                Solicitar usuario, material, peso y fecha
+                Validar peso > 0
+                Obtener PuntosPorKg del material
+                Puntos = REDONDEAR(Peso * PuntosPorKg)
+                Insertar o actualizar registro
+                Mostrar puntos obtenidos
+
+            CASO Recompensas:
+                Mostrar recompensas
+                Permitir crear, modificar o eliminar recompensa
+
+                SI se solicita canje ENTONCES
+                    Calcular PuntosDisponibles = PuntosGanados - PuntosUsados
+                    Consultar puntos requeridos y stock
+
+                    SI Stock <= 0 ENTONCES
+                        Mostrar "Sin stock"
+                    SINO SI PuntosDisponibles < PuntosRequeridos ENTONCES
+                        Mostrar "Puntos insuficientes"
+                    SINO
+                        INICIAR TRANSACCION
+                            Insertar canje
+                            Restar 1 al stock
+                        CONFIRMAR TRANSACCION
+                    FIN SI
+                FIN SI
+
+            CASO Estadisticas:
+                Agrupar registros por material
+                Calcular porcentaje de cada material
+                Agrupar registros por usuario
+                Calcular puntos ganados, usados y saldo
+                Mostrar resultados
+        FIN SEGUN
+    FIN MIENTRAS
+FIN

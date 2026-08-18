@@ -1,0 +1,39 @@
+digraph FLOW {
+  graph [rankdir=TB, bgcolor="white", pad=0.4, nodesep=0.45, ranksep=0.55];
+  node [fontname="Arial", shape=box, style="rounded,filled", fillcolor="#f5f8f4", color="#4d6658", margin="0.18,0.10"];
+  edge [fontname="Arial", color="#4d6658"];
+  Inicio [shape=oval, fillcolor="#dff1e4", label="Inicio"];
+  Menu [label="Mostrar menu principal"];
+  Opcion [shape=diamond, fillcolor="#eef4ec", label="Que opcion se selecciono?"];
+  Usuarios [label="Usuarios\nValidar → Insertar / Actualizar / Eliminar"];
+  Materiales [label="Materiales\nValidar → Insertar / Actualizar / Eliminar"];
+  Reciclaje [label="Reciclaje\nSeleccionar usuario y material\nIngresar peso y fecha"];
+  Calculo [label="Puntos = Peso × PuntosPorKg"];
+  Guardar [label="Guardar registro de reciclaje"];
+  Recompensas [label="Recompensas\nCRUD o iniciar canje"];
+  Saldo [label="Saldo = PuntosGanados - PuntosUsados"];
+  Puede [shape=diamond, fillcolor="#eef4ec", label="Saldo suficiente y stock > 0?"];
+  Canje [label="Transaccion SQL\nInsertar canje + restar stock"];
+  Error [label="Mostrar mensaje controlado", fillcolor="#fff0ef"];
+  Estadisticas [label="Agrupar datos por material y usuario\nCalcular totales y porcentajes"];
+  Volver [label="Volver al menu"];
+  Fin [shape=oval, fillcolor="#dff1e4", label="Fin"];
+
+  Inicio -> Menu -> Opcion;
+  Opcion -> Usuarios [label="Usuarios"];
+  Opcion -> Materiales [label="Materiales"];
+  Opcion -> Reciclaje [label="Reciclaje"];
+  Opcion -> Recompensas [label="Recompensas"];
+  Opcion -> Estadisticas [label="Estadisticas"];
+  Reciclaje -> Calculo -> Guardar -> Volver;
+  Usuarios -> Volver;
+  Materiales -> Volver;
+  Recompensas -> Saldo -> Puede;
+  Puede -> Canje [label="Si"];
+  Puede -> Error [label="No"];
+  Canje -> Volver;
+  Error -> Volver;
+  Estadisticas -> Volver;
+  Volver -> Menu;
+  Menu -> Fin [style=dashed, label="Cerrar"];
+}
